@@ -42,6 +42,18 @@ impl<'a> Rule<'a> {
         }
     }
 
+    /// Sets the user data for the rule
+    pub fn set_user_data(&mut self, data: &[u8]) {
+        unsafe {
+            sys::nftnl_rule_set_data(
+                self.rule.as_ptr(),
+                sys::NFTNL_RULE_USERDATA as u16,
+                data.as_ptr() as *const _,
+                data.len() as u32,
+            );
+        }
+    }
+
     /// Sets the position of this rule within the chain it lives in. By default a new rule is added
     /// to the end of the chain.
     pub fn set_position(&mut self, position: u64) {
